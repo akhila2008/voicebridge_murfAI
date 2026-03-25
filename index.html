@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Chat</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>VoiceChat AI</h1>
+            </div>
+            <div class="status-indicator">
+                <span id="status-dot" class="dot idle"></span>
+                <span id="status-text">Ready</span>
+            </div>
+        </header>
+
+        <main class="chat-container">
+            <div id="chat-history" class="chat-history">
+                <div class="message ai-message welcome">
+                    <div class="avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">
+                        Hi there! I'm your Voice AI assistant. You can type a message or tap the microphone to speak to me.
+                    </div>
+                </div>
+            </div>
+            <div id="typing-indicator" class="typing-indicator hidden">
+                <span></span><span></span><span></span>
+            </div>
+        </main>
+
+        <footer class="input-area">
+            <div class="input-wrapper main-input">
+                <button id="mic-btn" class="icon-btn tooltip" aria-label="Microphone" title="Tap to speak">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <textarea id="text-input" placeholder="Type or say something..." rows="1"></textarea>
+                <button id="send-btn" class="icon-btn primary tooltip" aria-label="Send" title="Send message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="controls-wrapper">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="auto-play-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <span class="toggle-label">Auto-play Voice</span>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Audio element for playing Murf TTS -->
+    <audio id="tts-audio" style="display: none;"></audio>
+
+    <script src="index.js?v=2"></script>
+</body>
+</html>
